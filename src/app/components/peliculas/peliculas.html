@@ -1,0 +1,36 @@
+<div class="container text-light mt-4">
+  <div class="bg-dark p-4 rounded shadow-sm mb-4 border border-secondary text-center">
+    <h2 class="fw-bold text-warning m-0">🎬 PORTAL DE PELÍCULAS RECOMENDADAS (IMDb Top 100)</h2>
+    <p class="text-muted small mt-2 mb-0">Trabajo Práctico - Consumo de WebServices REST</p>
+  </div>
+
+  <div *ngIf="cargando" class="text-center my-5 py-5">
+    <div class="spinner-border text-warning" style="width: 3rem; height: 3rem;" role="status"></div>
+    <h5 class="text-warning mt-3 fw-bold">Conectando con el Web Service...</h5>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4" *ngIf="!cargando">
+    <div class="col" *ngFor="let peli of listaPeliculas">
+      <div class="card h-100 bg-dark text-light border-secondary shadow-lg">
+        
+        <img [src]="peli.image" class="card-img-top" alt="{{peli.title}}" style="height: 380px; object-fit: cover;">
+        
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title fw-bold text-warning">{{ peli.title }}</h5>
+          <div class="d-flex justify-content-between text-muted small mb-2">
+            <span>Año: <strong>{{ peli.year }}</strong></span>
+            <span>Rating: <strong class="text-info">⭐ {{ peli.rating }}</strong></span>
+          </div>
+          <p class="card-text text-secondary flex-grow-1" style="font-size: 0.95rem;">
+            {{ peli.description }}
+          </p>
+        </div>
+
+        <div class="card-footer border-top-0 bg-transparent pb-3">
+          <span *ngFor="let g of peli.genre" class="badge bg-primary me-1 text-uppercase">{{ g }}</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
